@@ -1,0 +1,45 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSig Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+        </ul>
+    </nav>
+
+    <h1>GeoSig Admin</h1>
+    <button id="draw-toggle" class="map-control">Enable Drawing</button>
+    <div id="coordinate-display" class="map-control">Drag to select area</div>
+
+    <div id="map" style="height: 400px; width: 100%;"></div>
+
+    <form id="url-form">
+        <label for="url">URL:</label>
+        <input type="url" id="url" name="url" required><br><br>
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title"><br><br>
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category"><br><br>
+        <input type="hidden" id="bounds" name="bounds">
+        <button type="submit">Save URL</button>
+    </form>
+
+    <div id="url-list"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
