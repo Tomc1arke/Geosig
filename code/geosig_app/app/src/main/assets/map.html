@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSM Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        #map { height: 100vh; width: 100%; }
+        .leaflet-tooltip { font-size: 14px; font-weight: bold; background: rgba(255,255,255,0.8); }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+    var map = L.map('map').setView([53.0, -7.0], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    function getRandomNeonColor() {
+        const hue = Math.floor(Math.random() * 360);
+        return `hsla(${hue}, 100%, 50%, 0.3)`;
+    }
+
+    function addRectangle(data) {
+        const bounds = [[data.south, data.west], [data.north, data.east]];
+        const color = getRandomNeonColor();
+
+        L.rectangle(bounds, {
+            color: color,
+            fillColor: color,
+            fillOpacity: 0.3,
+            weight: 2
+        }).addTo(map)
+        .bindTooltip(data.title, {
+            permanent: true,
+            direction: "center",
+            className: "neon-label"
+        });
+    }
+
+    function loadData(json) {
+        JSON.parse(json).forEach(addRectangle);
+
+
+    }
+
+    var map;
+    var userLocationMarker;
+
+  function initMap(lat, lng) {
+    const initialCoords = (lat && lng) ? [lat, lng] : [53.0, -7.0];
+    if (!map) {
+        map = L.map('map').setView(initialCoords, 18);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    }
+
+
+    if (lat && lng) {
+        if (userLocationMarker) {
+            userLocationMarker.setLatLng([lat, lng]);
+        } else {
+            userLocationMarker = L.marker([lat, lng], {
+                icon: L.divIcon({
+                    className: 'user-location-marker',
+                    html: '<div class="pulse"></div>',
+                    iconSize: [20, 20]
+                })
+            }).addTo(map);
+        }
+        map.setView([lat, lng], 18);
+    }
+}
+
+    function updateMapView(lat, lng) {
+        if (!map) {
+            initMap(lat, lng);
+            return;
+        }
+
+        const newCoords = [lat, lng];
+        map.setView(newCoords, 18);
+
+        if (userLocationMarker) {
+            userLocationMarker.setLatLng(newCoords);
+        } else {
+            userLocationMarker = L.marker(newCoords, {
+                icon: L.divIcon({
+                    className: 'user-location-marker',
+                    html: '<div class="pulse"></div>',
+                    iconSize: [20, 20]
+                })
+            }).addTo(map);
+        }
+    }
+
+
+    initMap();
+</script>
+
+<style>
+    .neon-label {
+    font-weight: bold;
+    font-size: 10px;
+    color: black;
+
+}
+
+
+
+    .user-location-marker .pulse {
+        width: 15px;
+        height: 15px;
+        background: #00ff00;
+        border-radius: 50%;
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 1);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(0, 255, 0, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); }
+    }
+</style>
+</body>
+</html>
