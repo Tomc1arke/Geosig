@@ -79,7 +79,7 @@ architecture.
 
 2\. System Architecture
 
-![][image1]  
+![Alt Text](images/image001.png)  
 System Architecture Diagram
 
 Geosig follows a client server architecture with two primary components: the admin web pages and the mobile user app. The admin panel is a web-based interface hosted on an AWS EC2 instance, which provides administrators with the ability to register and manage their URLs and by extension their QR codes. This data is stored in a MySQL database along with key data such as coordinates that represent the bounds of the admin’s area they wish to secure.
@@ -91,7 +91,7 @@ We built Geosig with scalability in mind, allowing the system to be able to hand
 The combination of real-time QR code validation, geolocation-based verification, and cloud native infrastructure makes Geosig a reliable application for preventing QR code fraud. Geosig also provides a secure, scalable and most importantly efficient environment for both administrators and users. The system's flexible architecture allows for future enhancements, such as the support for other platforms like IOS, AI powered detection and blockchain-based QR code registration, ensuring long-term adaptability and innovation.  
 
 3\. High-Level Design  
-![][image2]  
+![Alt Text](images/image002.png)   
 UML State Diagram representing the high level design.  
 GeoSig’s high-level design contains multiple different components that work together to ensure seamless QR code verification. The system's backend uses a Express.js  
  architecture, allowing the app and the website to communicate with the server efficiently. The database schema includes for QR codes, administrators, user interactions and verification logs, ensuring that every scan is tracked for security measures.
@@ -104,7 +104,7 @@ By separating different concerns across different components, Geosig ensures sec
 
 Additionally the Admin web interface is designed to provide a clear, intuitive, and efficient user experience for administrators managing their QR codes. Built with HTML, CSS and JavaScript, the interface follows a clean and simplistic design to ensure ease of navigation for the person using the interface.The admin dashboard serves as the central hub, being able to access a contact, about and tutorial page at the top of the webpage. The about page tells the admin about geosig and its purpose. The contact page displays the contact details of the developer who created Geosig. Finally the tutorial page breaks down for the admin how to use and navigate the admin panel. As seen below the simplistic design of the admin panel.
 
-![][image3]
+![Alt Text](images/image003.png)  
 
 The QR Code Management section allows admins to register, update or delete QR codes using a structured form layout. The input fields include QR code metadata, location coordinates and associated URLs, ensuring that all the necessary details are logged.
 
